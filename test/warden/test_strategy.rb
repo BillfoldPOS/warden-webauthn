@@ -35,7 +35,7 @@ class Warden::TestStrategy < Minitest::Test
       self.client = fake_client(origin: relying_party.origin)
       credential = create_credential(client: client, relying_party: relying_party)
       self.stored_credential = OpenStruct.new(
-        external_id: Base64.strict_encode64(credential.id),
+        external_id: ::WebAuthn.configuration.encoder.encode(credential.id),
         public_key: relying_party.encoder.encode(credential.public_key),
         user: "Tester"
       )

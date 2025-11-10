@@ -15,7 +15,7 @@ module Warden
         _, stored_credential = relying_party.verify_authentication(
           parsed_credential, authentication_challenge, user_verification: true
         ) do |webauthn_credential|
-          x = credential_finder.find_with_credential_id(Base64.strict_encode64(webauthn_credential.raw_id))
+          x = credential_finder.find_with_credential_id(::WebAuthn.configuration.encoder.encode(webauthn_credential.raw_id))
           raise NoStoredCredentialFound if x.nil?
 
           x

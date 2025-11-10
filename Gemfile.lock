@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    warden-webauthn (0.2.1)
+    warden-webauthn (0.3.0)
       warden
       webauthn (>= 3)
 
@@ -88,6 +88,7 @@ GEM
 PLATFORMS
   arm64-darwin-21
   arm64-darwin-22
+  arm64-darwin-24
   x86_64-linux
 
 DEPENDENCIES

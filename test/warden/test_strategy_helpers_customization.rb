@@ -121,7 +121,7 @@ class Warden::TestStrategyHelpersCustomization < Minitest::Test
     client = fake_client
     credential = create_credential(client: client, relying_party: relying_party)
 
-    stored_credential = OpenStruct.new(external_id: Base64.strict_encode64(credential.id), public_key: relying_party.encoder.encode(credential.public_key))
+    stored_credential = OpenStruct.new(external_id: ::WebAuthn.configuration.encoder.encode(credential.id), public_key: relying_party.encoder.encode(credential.public_key))
 
     raw_challenge = relying_party.options_for_authentication(user_verification: "required").challenge
 
@@ -146,7 +146,7 @@ class Warden::TestStrategyHelpersCustomization < Minitest::Test
     client = fake_client
     credential = create_credential(client: client, relying_party: relying_party)
 
-    stored_credential = OpenStruct.new(external_id: Base64.strict_encode64(credential.id), public_key: relying_party.encoder.encode(credential.public_key))
+    stored_credential = OpenStruct.new(external_id: ::WebAuthn.configuration.encoder.encode(credential.id), public_key: relying_party.encoder.encode(credential.public_key))
 
     raw_challenge = relying_party.options_for_authentication(user_verification: "required").challenge
 
@@ -171,7 +171,7 @@ class Warden::TestStrategyHelpersCustomization < Minitest::Test
     client = fake_client
     credential = create_credential(client: client, relying_party: relying_party)
 
-    stored_credential = OpenStruct.new(external_id: Base64.strict_encode64(credential.id), public_key: relying_party.encoder.encode(credential.public_key))
+    stored_credential = OpenStruct.new(external_id: ::WebAuthn.configuration.encoder.encode(credential.id), public_key: relying_party.encoder.encode(credential.public_key))
 
     raw_challenge = relying_party.options_for_authentication(user_verification: "required").challenge
 
